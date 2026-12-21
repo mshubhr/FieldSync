@@ -85,7 +85,7 @@ extensions.configure<ApplicationExtension> {
     defaultConfig {
         applicationId = "com.app.fieldsync"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 37.1.toInt()
         versionCode = 1
         versionName = "1.0"
     }

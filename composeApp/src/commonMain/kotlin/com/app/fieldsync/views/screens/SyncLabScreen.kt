@@ -7,10 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
-import androidx.compose.foundation.layout.ExperimentalGridApi
-import androidx.compose.foundation.layout.FlexBox
-import androidx.compose.foundation.layout.Grid
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -207,10 +204,10 @@ fun SyncLabScreen(
 
                         Spacer(Modifier.height(16.dp))
 
-                        @OptIn(ExperimentalFlexBoxApi::class) FlexBox(
-                            config = {
-                                gap(8.dp)
-                            }, modifier = Modifier.fillMaxWidth()
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             SyncNetworkMode.entries.forEach { mode ->
                                 val isSelected = networkMode == mode
@@ -254,20 +251,26 @@ fun SyncLabScreen(
                         )
                         Spacer(Modifier.height(16.dp))
 
-                        @OptIn(ExperimentalGridApi::class) Grid(
-                            config = {
-                                val cols = 2
-                                repeat(cols) { column(1.dp) }
-                                repeat(2) { row(90.dp) }
-                                gap(12.dp)
-                            }, modifier = Modifier.fillMaxWidth()
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            StatCard(
-                                "Pending Operations", "$pendingCount", Modifier, Color(0xFFFF9800)
-                            )
-                            StatCard("Successful", "$syncedCount", Modifier, Color(0xFF4CAF50))
-                            StatCard("Failed", "$failedCount", Modifier, Color(0xFFEF5350))
-                            StatCard("Conflicts", "$conflictCount", Modifier, Color(0xFFAB47BC))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                StatCard(
+                                    "Pending Operations", "$pendingCount", Modifier.weight(1f), Color(0xFFFF9800)
+                                )
+                                StatCard("Successful", "$syncedCount", Modifier.weight(1f), Color(0xFF4CAF50))
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                StatCard("Failed", "$failedCount", Modifier.weight(1f), Color(0xFFEF5350))
+                                StatCard("Conflicts", "$conflictCount", Modifier.weight(1f), Color(0xFFAB47BC))
+                            }
                         }
                     }
                 }

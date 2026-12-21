@@ -7,11 +7,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalFlexBoxApi
-import androidx.compose.foundation.layout.ExperimentalGridApi
-import androidx.compose.foundation.layout.FlexBox
-import androidx.compose.foundation.layout.FlexJustifyContent
-import androidx.compose.foundation.layout.Grid
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -260,30 +256,18 @@ fun MainContent(
                         worker = worker, onDeselect = { selectedWorker = null })
                 }
 
-                @OptIn(ExperimentalGridApi::class) Grid(
-                    config = {
-                        val availableWidth = constraints.maxWidth.toDp()
-                        val cols = if (availableWidth < 48.dp) 1 else 3
-                        val rows = if (cols == 1) 3 else 1
-
-                        repeat(cols) {
-                            column(
-                                ((availableWidth - (12.dp * (cols - 1))) / cols).coerceAtLeast(
-                                    0.dp
-                                )
-                            )
-                        }
-                        repeat(rows) { row(100.dp) }
-                        gap(12.dp)
-                    }, modifier = Modifier.fillMaxWidth()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    StatCard("Pending", "$pendingCount", Modifier, Color(0xFFFF9800))
-                    StatCard("Synced", "${historyEntries.size}", Modifier, Color(0xFF4CAF50))
+                    StatCard("Pending", "$pendingCount", Modifier.weight(1f), Color(0xFFFF9800))
+                    StatCard("Synced", "${historyEntries.size}", Modifier.weight(1f), Color(0xFF4CAF50))
                     StatCard(
                         "Storage",
                         "${historyEntries.sumOf { it.sizeKb } / 1024} MB",
-                        Modifier,
-                        Color(0xFF2196F3))
+                        Modifier.weight(1f),
+                        Color(0xFF2196F3)
+                    )
                 }
 
                 Text(
@@ -441,11 +425,9 @@ fun MainContent(
                     )
                 }
 
-                @OptIn(ExperimentalFlexBoxApi::class) FlexBox(
-                    config = {
-                        justifyContent(FlexJustifyContent.Center)
-                        gap(12.dp)
-                    }, modifier = Modifier.fillMaxWidth()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Button(
                         onClick = {
@@ -475,9 +457,7 @@ fun MainContent(
                                 isSyncing = false
                             }
                         },
-                        modifier = Modifier.height(60.dp).flex {
-                            grow(1f)
-                        },
+                        modifier = Modifier.height(60.dp).weight(1f),
                         shape = RoundedCornerShape(16.dp),
                         enabled = (imageBytes != null && selectedCategory.isNotEmpty()) && !isSyncing,
                         colors = ButtonDefaults.buttonColors(
@@ -505,9 +485,7 @@ fun MainContent(
                     if (imageBytes != null) {
                         Button(
                             onClick = { imageBytes = null },
-                            modifier = Modifier.height(60.dp).flex {
-                                grow(0.3f)
-                            },
+                            modifier = Modifier.height(60.dp).weight(0.3f),
                             shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.error)
