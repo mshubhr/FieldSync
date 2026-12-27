@@ -40,14 +40,11 @@ tasks.matching { it.name.endsWith("PackageLock") }.configureEach {
 }
 
 subprojects {
-    afterEvaluate {
-        tasks.matching { it.name.contains("AarMetadata") }.configureEach {
-            enabled = false
-        }
-        tasks.matching { it.name.contains("BundleAar") }.configureEach {
-            val buildDir = layout.buildDirectory.get().asFile
-            File(buildDir, "intermediates/aar_metadata_check/debug/checkDebugAarMetadata").mkdirs()
-            File(buildDir, "intermediates/aar_metadata_check/release/checkReleaseAarMetadata").mkdirs()
-        }
+    tasks.matching { it.name.startsWith("check") && it.name.contains("AarMetadata") }.configureEach {
+        setActions(listOf(Action<Task> {
+            outputs.files.files.forEach { file ->
+                file.mkdirs()
+            }
+        }))
     }
 }
