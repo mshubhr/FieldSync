@@ -17,9 +17,6 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -42,13 +39,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./composeApp/build/dist/wasmJs/productionExecutable
           force_orphan: true
-
-      - name: Upload artifact for GitHub Actions Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './composeApp/build/dist/wasmJs/productionExecutable'
-
-      - name: Deploy to GitHub Pages Environment
-        id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
