@@ -48,3 +48,7 @@ subprojects {
         }))
     }
 }
+
+tasks.matching { it.name.contains("StoreYarnLock") }.configureEach {
+    enabled = false
+}
